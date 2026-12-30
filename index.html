@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lu Zhou</title>
+<meta name="description" content="Lu Zhou, assistant professor at IMAU, Utrecht University. Sea ice, snow and polynyas.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(fonts/alegreya-sans-ext-500.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(fonts/alegreya-sans-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-ext-700.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+/* colours: change these to restyle the whole site */
+:root{color-scheme:light;--page:#d5d8da;--ink:#0c0c0c;--soft:#4b5054;--link:#0c0c0c;--btn:#0c0c0c;--btn2:#3a3d40;--on:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:20px/1.5 "Alegreya Sans","Gill Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}
+img{display:block;width:100%;height:auto}
+h2{font-size:34px;line-height:1.1;font-weight:700}h3{font-size:23px;line-height:1.25;font-weight:700}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+figcaption,.by{font-size:17px;line-height:1.4;color:var(--soft)}figcaption{padding-top:7px}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;color:#fff}
+.hero img{height:clamp(480px,84vh,860px);object-fit:cover;object-position:50% 88%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,36,62,.42),rgba(16,36,62,.2) 42%,transparent 64%);pointer-events:none}
+.hero .w{position:absolute;z-index:1;inset:0 0 auto;padding-top:22px}
+.hero nav{display:flex;flex-wrap:wrap;gap:0 26px;justify-content:flex-end;font-weight:700}
+.hero a{color:#fff;padding:8px 0;text-decoration:none}.hero a:hover{text-decoration:underline}
+.hero h1{font-size:clamp(56px,8vw,104px);line-height:1;font-weight:700;margin-top:clamp(20px,5vh,56px)}
+.hero p{font-size:26px;line-height:1.3;font-weight:500;margin-top:10px}
+</style>
+<header class="hero" id="top">
+<img src="img/plane.jpg" width="2400" height="1800" alt="Broken pack ice reaching to a hazy horizon, seen from a plane with part of the engine in view" fetchpriority="high">
+<div class="w">
+<nav aria-label="Sections"><a href="#play">Play</a><a href="#work">Work</a><a href="#papers">Papers</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
+<h1>Lu Zhou</h1>
+<p>Sea ice, snow and polynyas</p>
+</div>
+</header>
+
+<main>
+<style>
+.open{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:start}
+.open .say{grid-column:1/8;font-size:clamp(25px,2.7vw,33px);line-height:1.32;padding-top:44px}
+.open .slab{grid-column:9/13;margin-top:-120px;position:relative;z-index:2}
+.open .slab img{border:8px solid #fff}.open .slab figcaption{padding-left:8px}
+.open .ridges{grid-column:1/5;margin-top:56px}
+.open .who{grid-column:5/9;margin-top:50px;padding-inline:12px}
+.open .block{grid-column:9/13;margin-top:56px}
+.who p+p{margin-top:14px}
+@media(max-width:820px){.open .say{grid-column:1/-1;order:-1}.open .slab{grid-column:1/-1;justify-self:end;max-width:min(418px,82%);margin-top:28px}.open .who{grid-column:1/-1;order:2;padding:0;margin-top:34px}.open .ridges{grid-column:1/7;margin-top:30px}.open .block{grid-column:7/13;margin-top:64px}.open{gap:0 16px}}
+</style>
+<section class="w open">
+<p class="say">From a plane, sea ice looks flat and white. Up close it is broken, layered and covered in snow, and that snow decides what our satellites see. I work on both ends of that problem.</p>
+<figure class="slab"><img src="img/slab.jpg" width="804" height="530" alt="Thick slab of sea ice tipped on its side, showing horizontal layers"><figcaption>A floe on its side, layers and all</figcaption></figure>
+<figure class="ridges"><img src="img/ridges.jpg" width="744" height="490" alt="Rough, ridged sea ice up to the horizon"><figcaption>Not so flat after all</figcaption></figure>
+<div class="who">
+<p>I am an assistant professor at <a href="https://www.uu.nl/staff/LZhou">IMAU, Utrecht University</a>. Before that I was a postdoc in Gothenburg and did my PhD at Tsinghua University in Beijing.</p>
+<p>I teach remote sensing, earth system modelling and climate change, and work with two PhD candidates and a postdoc.</p>
+<p><a href="https://scholar.google.com/citations?user=1rfb45YAAAAJ&amp;hl=en">Google Scholar</a>, <a href="https://github.com/Lu-Zhou-UU">GitHub</a>, <a href="https://orcid.org/0000-0001-8520-937X">ORCID</a></p>
+</div>
+<figure class="block"><img src="img/block.jpg" width="796" height="526" alt="Blue block of sea ice pushed up between snow-covered blocks"><figcaption>Blue inside, white on top</figcaption></figure>
+</section>
+
+<style>
+.play{margin-top:88px}
+.play .intro p{max-width:34em;margin-top:8px}
+.tank{position:relative;margin-top:26px;height:600px;background:#16323f;overflow:hidden}
+.tank canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pull{color:var(--on);position:absolute;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--btn);border:3px solid var(--on);cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 2px 10px #0007}
+.pull svg{display:block;width:100%;height:100%;pointer-events:none}
+.pull:active{background:var(--btn2)}
+.knobs{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) auto;gap:8px 44px;align-items:end;margin-top:18px}
+.knobs label{font-weight:700}.knobs input{display:block;width:100%;height:40px;margin:0;accent-color:var(--link);cursor:pointer}
+.knobs button{font:700 20px/1 "Alegreya Sans","Gill Sans",sans-serif;height:48px;padding:0 22px;border:0;border-radius:4px;background:var(--btn);color:var(--on);cursor:pointer}.knobs button:hover{background:var(--btn2)}
+#say{margin-top:12px;min-height:3em}
+@media(max-width:820px){.play{margin-top:56px}.tank{height:560px}.knobs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px}.knobs button{grid-column:1/-1;justify-self:start}#say{min-height:4.5em}}
+</style>
+<section class="play" id="play">
+<div class="w intro"><h2>Play with the ice</h2><p>Pull on the snow or on the ice, and watch how the floe sits in the water. From that small height above the water, satellites have to work out how thick the ice is.</p></div>
+<div class="tank" id="tank"><canvas id="floe" role="img" aria-label="An ice floe with snow on top, floating in the sea and cut open from the side. A radar beam goes down to the ice and a laser beam stops on the snow."></canvas>
+<div class="pull" id="pullSnow" aria-hidden="true"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l7-7 7 7M16 28l7 7 7-7"/></svg></div>
+<div class="pull" id="pullIce" aria-hidden="true"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l7-7 7 7M16 28l7 7 7-7"/></svg></div></div>
+<div class="w"><div class="knobs">
+<div><label for="snow">Snow: <output id="snowOut" for="snow">20 cm</output></label><input id="snow" type="range" min="0" max="80" step="1" value="20"></div>
+<div><label for="ice">Ice: <output id="iceOut" for="ice">1.6 m</output></label><input id="ice" type="range" min="50" max="250" step="5" value="160"></div>
+<button type="button" id="fall">Let it snow</button></div>
+<p id="say" aria-live="polite"></p></div>
+</section>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px 64px;margin-top:96px;align-items:start}
+.lens{position:relative;overflow:hidden;touch-action:pan-y;cursor:crosshair}
+.lens i{position:absolute;width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 1px #0006,0 6px 24px #0008;background-repeat:no-repeat;pointer-events:none;visibility:hidden}
+.lens.on i{visibility:visible}
+.work li{margin-top:26px}.work li p:first-of-type{margin-top:2px}.work .by{margin-top:3px}
+@media(max-width:820px){.work{grid-template-columns:minmax(0,1fr);margin-top:64px}}
+</style>
+<section class="w work" id="work">
+<figure><div class="lens" id="lens"><img src="img/crystals.jpg" width="1200" height="1600" alt="Snow crystals lying on a fine white grid against bright blue" loading="lazy"><i></i></div><figcaption>Snow crystals on a grid. Move or tap to look through the lens.</figcaption></figure>
+<div>
+<h2>What I work on</h2>
+<ul>
+<li><h3>Snow on sea ice</h3><p>How much snow lies on Antarctic sea ice, and how does it fool our satellites?</p><p class="by">Veni grant, NWO, 2026–2029, €320k</p></li>
+<li><h3>Antarctica and the Southern Ocean</h3><p>How do the ocean, the sea ice and the ice sheet change each other, and what does that mean for sea level?</p><p class="by">NWO Open Competition ENW-XL, co-PI, in a team led by Roderik van de Wal</p></li>
+<li><h3>Polynyas</h3><p>Why does the winter ice open up, and how much new ice and salt come out of it?</p><p class="by">Maud Rise, Weddell Sea and Ross Sea</p></li>
+<li><h3>The Last Ice Area</h3><p>What does thinning of the oldest Arctic sea ice mean for the glaciers of north Greenland?</p><p class="by">With AWI, NWO, 2026–2030, €400k</p></li>
+<li><h3>Climate extremes</h3><p>How do sea ice loss and a changing Atlantic Ocean shape extreme weather?</p><p class="by">SUNRISE, Horizon Europe, 2026–2030, €6M for the whole consortium</p></li>
+</ul>
+</div>
+</section>
+
+<style>
+.wide{margin-top:96px}
+.wide img{aspect-ratio:2/1;object-fit:cover;object-position:60% 36%}
+@media(max-width:820px){.wide{margin-top:64px}.wide img{aspect-ratio:1}}
+</style>
+<figure class="wide"><img src="img/glacier.jpg" width="2400" height="1800" alt="Lu Zhou, a small dark figure with raised arms, standing on the rough surface of the Greenland ice sheet" loading="lazy"><figcaption class="w">Me on the Greenland ice sheet, for scale</figcaption></figure>
+
+<style>
+.lists{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:44px 64px;margin-top:64px}
+.lists li{margin-top:16px;line-height:1.4}.lists ul+p{margin-top:22px}.lists ul+h2{margin-top:44px}
+.lists span{display:block;font-size:17px;color:var(--soft)}
+@media(max-width:820px){.lists{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w lists">
+<div id="papers"><h2>A few papers</h2>
+<ul>
+<li><a href="https://doi.org/10.1029/2026GL125877">Resolving retained thin sea ice at kilometer scales in Ross Sea coastal polynyas</a><span>Geophysical Research Letters, 2027</span></li>
+<li><a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7933/">Polar ocean heat in a changing climate: symmetries and asymmetries between Earth's hemispheres</a><span>Review, preprint for Ocean Science, 2026</span></li>
+<li>Snow effects on altimeter waveforms over sea ice in the Weddell Sea, <a href="https://doi.org/10.1016/j.rse.2025.115112">Part I</a> and <a href="https://doi.org/10.1016/j.rse.2026.115360">Part II</a><span>Remote Sensing of Environment, 2026</span></li>
+<li><a href="https://doi.org/10.5194/tc-20-285-2026">Weddell Sea polynya formation, cessation and climatic impacts</a><span>Review, The Cryosphere, 2026</span></li>
+<li><a href="https://doi.org/10.1029/2021GL096246">Early winter triggering of the Maud Rise polynya</a><span>Geophysical Research Letters, 2022</span></li>
+<li><a href="https://doi.org/10.5194/tc-15-345-2021">Inter-comparison of snow depth over Arctic sea ice</a><span>The Cryosphere, 2021</span></li>
+</ul>
+<p>The rest is on <a href="https://scholar.google.com/citations?user=1rfb45YAAAAJ&amp;hl=en">Google Scholar</a>.</p></div>
+<div id="news"><h2>News</h2>
+<ul>
+<li>Our paper on thin ice in the Ross Sea polynyas is accepted in Geophysical Research Letters.<span>To appear in 2027</span></li>
+<li>Our review of <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7933/">ocean heat at the two poles</a>, with 45 authors, is online as a preprint.<span data-until="2027-02-19T00:00:00+01:00">Open for comments until 18 February 2027</span><span>December 2026</span></li>
+<li>Our project on <a href="https://www.nwo.nl/en/news/eur-735-million-for-knowledge-development-in-cross-border-research-consortia">climate feedbacks between Antarctica and the Southern Ocean</a> is funded by NWO.<span>December 2026</span></li>
+<li>De Groene Amsterdammer asked me about <a href="https://www.groene.nl/artikel/ijsmeesters-van-het-hoge-noorden">plans to thicken Arctic ice</a> (in Dutch).<span>April 2026</span></li>
+</ul>
+<h2>Meet me in 2027</h2>
+<ul>
+<li>EGU, Vienna. I convene <a href="https://meetingorganizer.copernicus.org/EGU27/session/59920">session CL2.9</a> on climate models and observations with Amy Doherty.<span data-until="2027-01-12T13:00:00+01:00">Abstracts are welcome until 12 January</span></li>
+<li>Les Houches, France. Workshop on ice melting and mixing, from the lab to the ocean.</li>
+</ul></div>
+</section>
+
+<style>
+.end{display:grid;grid-template-columns:minmax(0,541px) minmax(0,1fr);gap:28px 64px;align-items:end;margin-top:96px;margin-bottom:56px}
+.end .mail{font-size:clamp(30px,4vw,46px);font-weight:700;line-height:1.2}
+.end p{margin-top:8px}
+@media(max-width:820px){.end{grid-template-columns:minmax(0,541px);margin-top:64px}}
+</style>
+<section class="w end" id="contact">
+<figure><img src="img/bears.jpg" width="1082" height="720" alt="A polar bear with two cubs on snow-covered sea ice, looking at the camera" loading="lazy"></figure>
+<div><a class="mail" href="mailto:l.zhou@uu.nl">l.zhou@uu.nl</a>
+<p>Institute for Marine and Atmospheric research Utrecht (IMAU)<br>Utrecht University, the Netherlands</p></div>
+</section>
+</main>
+
+
+<script>
+{
+document.querySelectorAll('[data-until]').forEach(e=>{if(Date.now()>Date.parse(e.dataset.until))e.remove()});
+const box=document.querySelector('#lens'),glass=box.querySelector('i'),zoom=2.8;
+const look=e=>{
+  const r=box.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(x<0||y<0||x>r.width||y>r.height){box.classList.remove('on');return}
+  if(!glass.style.backgroundImage)glass.style.backgroundImage='url(img/crystals-large.jpg)';
+  const c=glass.clientWidth/2;
+  glass.style.left=x+'px';glass.style.top=y+'px';
+  glass.style.backgroundSize=r.width*zoom+'px '+r.height*zoom+'px';
+  glass.style.backgroundPosition=(c-x*zoom)+'px '+(c-y*zoom)+'px';
+  box.classList.add('on')};
+box.addEventListener('pointermove',look);box.addEventListener('pointerdown',look);
+box.addEventListener('pointerleave',()=>box.classList.remove('on'));
+}
+{
+// A floe in floating balance: ice 910, snow 320, seawater 1024 kg/m3
+const RI=910,RS=320,RW=1024,$=i=>document.getElementById(i);
+const tank=$('tank'),cv=$('floe'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)');
+let hs=.2,hi=1.6,shown=null,speed=0,held=false,snowing=false,flakes=[],raf=0,last=0;
+const pic=n=>{const i=new Image();i.onload=()=>kick();i.src='img/'+n+'.jpg';return i},ice=pic('ice'),snow=pic('snow'),back=pic('plane');
+const board=()=>hi*(RW-RI)/RW-hs*RS/RW;
+const grain=document.createElement('canvas');grain.width=grain.height=160;{const c=grain.getContext('2d'),d=c.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=11}c.putImageData(d,0,0)}
+const rnd=[];{let q=7;for(let i=0;i<90;i++){q=(q*16807)%2147483647;rnd.push(q/2147483647-.5)}}
+const crack=(v,step,k)=>{const i=Math.floor(v/step),f=v/step-i,a=rnd[(i*7+k)%90],b=rnd[((i+1)*7+k)%90];return a+(b-a)*f};
+const wob=x=>Math.sin(x/97)+.6*Math.sin(x/41+2)+.35*Math.sin(x/17+5),fine=x=>Math.sin(x/7.3)+Math.sin(x/4.1+1);
+let W,H,S,wl,x0,x1;
+function size(){W=tank.clientWidth;H=tank.clientHeight;const r=Math.min(2,devicePixelRatio||1);cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);S=W<700?116:132;wl=W<700?232:240;x0=W*(W<700?.07:.13);x1=W-x0}
+const top_=x=>{const d=Math.min(x-x0,x1-x),e=d<=0?0:Math.min(1,Math.pow(d/30,.6));return iy()-hs*S*e*(1+.07*wob(x))-(hs>.02?fine(x)*.8*e:0)};
+const iy=()=>wl-shown*S;
+function shape(){
+  const t=iy(),b=t+hi*S,p=new Path2D(),n=new Path2D();
+  p.moveTo(x0,t);for(let x=x0;x<=x1;x+=6)p.lineTo(x,t+wob(x)*1.2);
+  for(let y=t;y<=b;y+=8)p.lineTo(x1+crack(y-t,34,3)*20+crack(y-t,11,40)*7-(y-t)/hi/S*16,y);
+  for(let x=x1-10;x>=x0+10;x-=6)p.lineTo(x,b+crack(x-x0,130,11)*16+crack(x-x0,23,50)*5);
+  for(let y=b;y>=t;y-=8)p.lineTo(x0+crack(y-t,40,21)*20+crack(y-t,12,60)*7+(y-t)/hi/S*16,y);p.closePath();
+  n.moveTo(x0,t+2);for(let x=x0;x<=x1;x+=3)n.lineTo(x,top_(x));n.lineTo(x1,t+2);for(let x=x1;x>=x0;x-=6)n.lineTo(x,t+wob(x)*1.2+1);n.closePath();
+  return{t,b,p,n}}
+function lin(y0,y1,...s){const q=g.createLinearGradient(0,y0,0,y1);s.forEach(([a,c])=>q.addColorStop(a,c));return q}
+function fillGrain(){g.fillStyle=g.createPattern(grain,'repeat');g.fillRect(0,0,W,H)}
+function draw(){
+  const{t,b,p,n}=shape();
+  // sky and far pack ice, from the plane photo
+  g.fillStyle='#8493a1';g.fillRect(0,0,W,wl);
+  if(back.naturalWidth){const k=back.naturalWidth,q=back.naturalHeight,sh=q*.36,sw=Math.min(k,sh*W/wl),h2=sw*wl/W;g.drawImage(back,(k-sw)*.8,q*.66-h2,sw,h2,0,0,W,wl)}
+  g.fillStyle=lin(0,wl,[0,'rgba(16,36,62,.52)'],[.55,'rgba(16,36,62,.3)'],[1,'rgba(16,36,62,0)']);g.fillRect(0,0,W,wl);
+  // sea
+  g.fillStyle=lin(wl,H,[0,'#4a8390'],[.12,'#2d6071'],[.6,'#173d4e'],[1,'#0c2633']);g.fillRect(0,wl,W,H-wl);
+  g.fillStyle='rgba(255,255,255,.55)';g.fillRect(0,wl-1,W,1.5);
+  g.save();g.filter='blur(14px)';g.fillStyle='rgba(3,22,28,.45)';g.fillRect(x0+24,b-6,x1-x0-48,26);g.restore();
+  // ice, from the tipped floe photo
+  g.save();g.clip(p);g.fillStyle='#9fc0c6';g.fillRect(0,t-6,W,b-t+30);
+  if(ice.naturalWidth){const w=ice.naturalWidth*(W<700?.42:.55);for(let x=x0-12;x<x1+12;x+=w)g.drawImage(ice,x,t-3,w,b-t+16)}
+  g.globalCompositeOperation='multiply';g.fillStyle=lin(wl,b+10,[0,'#ffffff'],[.3,'#e2f3f4'],[1,'#8cc0ca']);g.fillRect(0,wl,W,b-wl+20);
+  g.globalCompositeOperation='source-over';fillGrain();
+  g.lineWidth=3;g.strokeStyle='rgba(235,250,252,.35)';g.stroke(p);g.restore();
+  // snow
+  if(hs>.004){g.save();g.clip(n);g.fillStyle='#f3f7f9';g.fillRect(0,0,W,H);
+    if(snow.naturalWidth)for(let x=x0;x<x1;x+=700)g.drawImage(snow,x,t-hs*S*1.25,700,hs*S*1.3+4);
+    g.fillStyle=lin(t-hs*S,t+2,[0,'rgba(255,255,255,.75)'],[.35,'rgba(255,255,255,.2)'],[1,'rgba(150,180,196,.32)']);g.fillRect(0,0,W,H);fillGrain();
+    if(t>wl){g.fillStyle='rgba(58,120,140,.62)';g.fillRect(0,wl,W,t-wl+4)}g.restore()}
+  // sea level in front of the floe
+  g.setLineDash([2,7]);g.lineCap='round';g.lineWidth=2;g.strokeStyle='rgba(8,40,54,.75)';g.beginPath();g.moveTo(x0+8,wl);g.lineTo(x1-8,wl);g.stroke();g.setLineDash([]);
+  // beams
+  const rx=W*(W<700?.25:.3),lx=W-rx,ly=top_(lx),y0=126;
+  g.fillStyle='rgba(6,50,110,.26)';g.beginPath();g.moveTo(rx-4,y0);g.lineTo(rx+4,y0);g.lineTo(rx+28,t);g.lineTo(rx-28,t);g.fill();
+  g.strokeStyle='#06326e';g.lineWidth=5;g.beginPath();g.moveTo(rx-28,t);g.lineTo(rx+28,t);g.stroke();
+  g.strokeStyle='#0a9b4c';g.lineWidth=2.5;g.beginPath();g.moveTo(lx,y0);g.lineTo(lx,ly);g.stroke();g.fillStyle='#0a9b4c';g.beginPath();g.arc(lx,ly,6,0,7);g.fill();
+  // words
+  const T=(s,x,y,f)=>{g.font=f+' "Alegreya Sans","Gill Sans",sans-serif';g.fillText(s,x,y)};
+  g.fillStyle='#fff';g.textAlign='center';const r=Math.round(board()*100),l=Math.round((board()+hs)*100);
+  T('Radar',rx,34,'700 19px');T(Math.abs(r)+' cm',rx,76,'700 40px');T(r<0?'ice under water':'ice above water',rx,102,'500 18px');
+  T('Laser',lx,34,'700 19px');T(l+' cm',lx,76,'700 40px');T('snow above water',lx,102,'500 18px');
+  g.fillStyle='#fff';for(const f of flakes){g.globalAlpha=f.a;g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()}g.globalAlpha=1;
+  // one metre
+  const mx=W<700?14:x0*.5;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(mx-5,wl+20);g.lineTo(mx+5,wl+20);g.moveTo(mx,wl+20);g.lineTo(mx,wl+20+S);g.moveTo(mx-5,wl+20+S);g.lineTo(mx+5,wl+20+S);g.stroke();
+  if(W>=700){g.textAlign='left';T('1 m',mx+12,wl+26+S/2,'500 18px')}else{g.textAlign='left';T('1 m',5,wl+40+S,'500 16px')}
+  $('pullSnow').style.top=top_(W/2)-(hs>.02?0:2)+'px';$('pullIce').style.top=b+'px'}
+function words(){
+  $('snow').value=Math.round(hs*100);$('ice').value=Math.round(hi*100);$('snowOut').textContent=Math.round(hs*100)+' cm';$('iceOut').textContent=hi.toFixed(1)+' m';
+  const r=Math.round(board()*100),s=hs<.005?'No snow. Radar and laser see the same surface, so this is the easy case.':r<0?'Too much snow for this ice. The ice is pushed under water and the snow gets wet. Around Antarctica this happens a lot.':'The laser stops on the snow. The radar should go through it down to the ice, but in wet or layered snow it often doesn\u2019t.';
+  if($('say').textContent!==s)$('say').textContent=s}
+function step(now){
+  raf=0;const dt=Math.min(.033,(now-last)/1000||.016);last=now;
+  if(snowing){hs=Math.min(.8,hs+dt*.075);if(hs>=.8)stop();for(let i=0;i<3;i++)flakes.push({x:Math.random()*W,y:-6,r:.8+Math.random()*2.1,v:90+Math.random()*90,a:.6+Math.random()*.4,s:Math.random()*6});words()}
+  for(const f of flakes){f.y+=f.v*dt;f.x+=Math.sin(f.y/34+f.s)*.5}
+  flakes=flakes.filter(f=>f.y<(f.x>x0&&f.x<x1?top_(f.x):wl));
+  const goal=board();if(held||still.matches){shown=goal;speed=0}else{speed+=((goal-shown)*46-speed*4.6)*dt;shown+=speed*dt}
+  draw();if(snowing||flakes.length||Math.abs(goal-shown)>.0004||Math.abs(speed)>.0008)raf=requestAnimationFrame(step);else shown=goal}
+function kick(){if(shown===null)return;if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
+const stop=()=>{snowing=false;$('fall').textContent='Let it snow'};
+const set=(a,b)=>{hs=Math.max(0,Math.min(.8,a));hi=Math.max(.5,Math.min(2.5,b));words();kick()};
+$('snow').addEventListener('input',e=>{stop();set(e.target.value/100,hi)});
+$('ice').addEventListener('input',e=>set(hs,e.target.value/100));
+$('fall').addEventListener('click',()=>{if(snowing)return stop();if(hs>=.8)set(0,hi);if(still.matches)return set(hs+.1,hi);snowing=true;$('fall').textContent='Stop the snow';kick()});
+const grab=(el,fn)=>{let off=0;
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);stop();held=true;const r=el.getBoundingClientRect();off=e.clientY-(r.top+r.height/2);e.preventDefault()});
+  el.addEventListener('pointermove',e=>{if(held&&el.hasPointerCapture(e.pointerId))fn((wl-(e.clientY-off-tank.getBoundingClientRect().top))/S)});
+  for(const n of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,()=>{held=false;kick()})};
+grab($('pullSnow'),h=>set((h-hi*(RW-RI)/RW)/(1-RS/RW),hi));
+grab($('pullIce'),h=>set(hs,(-h-hs*RS/RW)/(RI/RW)));
+shown=board();size();words();draw();
+const watch=new ResizeObserver(()=>{size();draw()});watch.observe(tank);document.fonts?.load('700 40px "Alegreya Sans"').then(draw).catch(()=>{});
+}
+</script>
+</body>
+</html>
