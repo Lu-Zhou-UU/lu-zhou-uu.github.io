@@ -6,6 +6,8 @@
 <meta name="description" content="Lu Zhou, assistant professor at IMAU, Utrecht University. Sea ice, snow and polynyas.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
+@font-face{font-family:"Alegreya Sans";font-weight:300;font-display:swap;src:url(fonts/alegreya-sans-ext-300.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";font-weight:300;font-display:swap;src:url(fonts/alegreya-sans-300.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
 @font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
 @font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(fonts/alegreya-sans-ext-500.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
@@ -13,13 +15,13 @@
 @font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-ext-700.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
 /* colours: change these to restyle the whole site */
-:root{color-scheme:light;--page:#d5d8da;--ink:#0c0c0c;--soft:#4b5054;--link:#0c0c0c;--btn:#0c0c0c;--btn2:#3a3d40;--on:#fff}
+:root{color-scheme:light;--page:#d5d8da;--ink:#0c0c0c;--soft:#4b5054;--link:#0c0c0c;--btn:#1b4768;--btn2:#12334c;--on:#fff;--arctic:#8d4159;--antarctic:#1b4f72}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--page);color:var(--ink);font:20px/1.5 "Alegreya Sans","Gill Sans","Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}
 img{display:block;width:100%;height:auto}
-h2{font-size:34px;line-height:1.1;font-weight:700}h3{font-size:23px;line-height:1.25;font-weight:700}
-a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:3px}
+h2{font-size:clamp(30px,3.3vw,42px);line-height:1.1;font-weight:300}h3{font-size:23px;line-height:1.25;font-weight:700}
+a{color:var(--link);text-decoration-color:#c8727a;text-decoration-thickness:2px;text-underline-offset:3px}a:hover{text-decoration-thickness:3px}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px}
 figcaption,.by{font-size:17px;line-height:1.4;color:var(--soft)}figcaption{padding-top:7px}
 .w{width:min(1200px,100% - 40px);margin-inline:auto}
@@ -29,52 +31,91 @@ figcaption,.by{font-size:17px;line-height:1.4;color:var(--soft)}figcaption{paddi
 <body>
 
 <style>
-.hero{position:relative;color:#fff}
-.hero img{height:clamp(480px,84vh,860px);object-fit:cover;object-position:50% 88%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,36,62,.42),rgba(16,36,62,.2) 42%,transparent 64%);pointer-events:none}
-.hero .w{position:absolute;z-index:1;inset:0 0 auto;padding-top:22px}
-.hero nav{display:flex;flex-wrap:wrap;gap:0 26px;justify-content:flex-end;font-weight:700}
-.hero a{color:#fff;padding:8px 0;text-decoration:none}.hero a:hover{text-decoration:underline}
-.hero h1{font-size:clamp(56px,8vw,104px);line-height:1;font-weight:700;margin-top:clamp(20px,5vh,56px)}
-.hero p{font-size:26px;line-height:1.3;font-weight:500;margin-top:10px}
+.hero{position:relative;background:linear-gradient(#7f93a6,var(--page) 60%)}
+.hero canvas{display:block;width:100%;height:80vh;touch-action:pan-y}
+.top{position:absolute;inset:0 0 auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;align-items:baseline;pointer-events:none}
+.top>*{pointer-events:auto}
+.top h1{font-size:30px;line-height:1.2;font-weight:700}
+.top p{font-size:19px;line-height:1.3}
+.top nav{display:flex;flex-wrap:wrap;gap:0 24px;font-weight:500}
+.top a{color:var(--ink);padding:8px 0;text-decoration:none}.top a:hover{text-decoration:underline}
 </style>
 <header class="hero" id="top">
-<img src="img/plane.jpg" width="2400" height="1800" alt="Broken pack ice reaching to a hazy horizon, seen from a plane with part of the engine in view" fetchpriority="high">
-<div class="w">
-<nav aria-label="Sections"><a href="#play">Play</a><a href="#work">Work</a><a href="#papers">Papers</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
-<h1>Lu Zhou</h1>
-<p>Sea ice, snow and polynyas</p>
+<canvas id="pack" role="img" aria-label="Pack ice seen from a plane under a hazy sky. Towards the bottom the photo breaks up into separate ice floes that drift into the page."></canvas>
+<div class="w top">
+<div><h1>Lu Zhou</h1><p>Sea ice and snow in the Arctic and the Antarctic</p></div>
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#play">Play</a><a href="#papers">Papers</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
 </div>
 </header>
 
 <main>
 <style>
-.open{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:start}
-.open .say{grid-column:1/8;font-size:clamp(25px,2.7vw,33px);line-height:1.32;padding-top:44px}
-.open .slab{grid-column:9/13;margin-top:-120px;position:relative;z-index:2}
-.open .slab img{border:8px solid #fff}.open .slab figcaption{padding-left:8px}
-.open .ridges{grid-column:1/5;margin-top:56px}
-.open .who{grid-column:5/9;margin-top:50px;padding-inline:12px}
-.open .block{grid-column:9/13;margin-top:56px}
+.floe{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.floe span{display:block;filter:drop-shadow(0 6px 0 #86a7b3) drop-shadow(0 16px 18px #0002)}.floe.held{cursor:grabbing;position:relative;z-index:5}
+.floe img{pointer-events:none}
+.slab img{clip-path:polygon(100.0% 52.7%,99.4% 56.9%,99.0% 61.1%,98.2% 65.1%,96.9% 69.0%,96.6% 73.2%,96.9% 77.4%,96.4% 81.6%,95.5% 85.7%,91.8% 86.7%,88.3% 88.8%,85.2% 91.8%,81.9% 94.3%,78.2% 95.1%,74.5% 95.9%,71.0% 97.7%,67.6% 100.0%,65.2% 99.4%,62.9% 99.2%,60.5% 99.1%,58.1% 99.9%,55.8% 99.2%,53.6% 98.1%,51.2% 98.0%,48.8% 97.7%,43.2% 98.7%,37.5% 97.8%,31.9% 96.8%,26.4% 94.9%,20.8% 93.6%,15.6% 90.4%,10.2% 88.1%,4.7% 86.6%,4.2% 83.0%,3.3% 79.6%,2.9% 76.0%,2.5% 72.4%,2.0% 68.8%,1.6% 65.2%,1.5% 61.5%,1.1% 57.9%,0.9% 55.4%,1.0% 52.9%,0.6% 50.4%,0.0% 48.0%,0.1% 45.5%,0.5% 43.0%,0.6% 40.5%,0.5% 38.0%,1.5% 34.2%,3.2% 30.8%,4.1% 26.9%,5.6% 23.5%,7.2% 20.0%,8.2% 16.1%,9.7% 12.6%,11.5% 9.5%,14.3% 10.2%,17.2% 10.0%,19.9% 9.2%,22.7% 8.7%,25.5% 7.9%,28.2% 7.0%,31.0% 6.7%,33.8% 5.8%,38.1% 5.6%,42.3% 4.3%,46.6% 3.4%,50.7% 1.3%,55.1% 1.4%,59.3% 0.0%,63.7% 0.2%,67.9% 1.7%,71.0% 5.4%,74.6% 8.2%,78.1% 10.9%,81.5% 14.0%,84.4% 18.1%,87.4% 22.0%,91.0% 24.7%,94.3% 27.9%,95.6% 30.7%,96.3% 33.8%,97.2% 36.9%,97.6% 40.1%,97.8% 43.4%,98.6% 46.5%,99.5% 49.5%)}
+.ridges img{clip-path:polygon(100.0% 41.9%,99.1% 47.1%,97.3% 51.8%,96.4% 57.0%,95.1% 62.0%,94.9% 67.4%,94.0% 72.6%,93.0% 77.7%,92.8% 83.1%,90.2% 85.3%,87.7% 88.0%,85.1% 90.1%,82.2% 91.5%,79.3% 92.8%,76.4% 94.1%,73.8% 96.3%,71.2% 98.6%,65.7% 99.5%,60.1% 98.9%,54.6% 100.0%,49.1% 99.1%,43.5% 98.3%,38.1% 96.3%,32.5% 95.9%,27.0% 96.7%,24.4% 94.0%,21.6% 92.0%,18.7% 90.4%,15.6% 89.4%,13.2% 86.6%,10.6% 84.0%,8.0% 81.5%,5.1% 79.6%,4.5% 76.7%,3.5% 74.1%,2.5% 71.4%,1.8% 68.5%,1.8% 65.4%,1.3% 62.4%,0.6% 59.5%,0.0% 56.6%,0.6% 51.3%,1.4% 46.2%,2.6% 41.2%,3.0% 35.8%,3.5% 30.5%,4.8% 25.6%,5.5% 20.4%,7.0% 15.5%,11.1% 14.7%,15.3% 13.9%,19.2% 11.5%,23.1% 9.1%,27.1% 7.3%,30.9% 4.7%,34.7% 1.9%,38.7% 0.0%,41.2% 0.5%,43.8% 0.7%,46.4% 0.5%,49.0% 1.1%,51.6% 0.6%,54.2% 0.5%,56.7% 1.3%,59.3% 1.3%,64.4% 3.6%,69.3% 6.7%,74.5% 8.2%,79.4% 11.2%,84.4% 14.1%,89.6% 15.7%,94.0% 20.2%,98.9% 23.6%,98.9% 25.9%,99.1% 28.2%,99.2% 30.5%,99.6% 32.7%,99.6% 35.0%,99.5% 37.3%,99.5% 39.7%)}
+.block img{clip-path:polygon(100.0% 43.8%,100.0% 47.9%,99.7% 52.0%,98.8% 55.9%,98.5% 60.0%,98.1% 64.1%,98.0% 68.2%,97.2% 72.2%,96.3% 76.0%,93.1% 78.3%,90.0% 81.1%,86.8% 83.2%,83.5% 85.4%,80.2% 87.4%,77.2% 90.5%,74.2% 93.3%,71.2% 96.4%,65.4% 97.1%,59.8% 100.0%,54.0% 99.8%,48.2% 99.5%,42.4% 98.2%,36.6% 99.1%,30.9% 97.2%,25.2% 95.7%,22.7% 93.3%,20.4% 90.4%,17.7% 88.7%,15.0% 86.7%,12.3% 84.9%,9.9% 82.3%,7.1% 80.6%,4.3% 79.6%,3.8% 75.8%,3.1% 72.2%,2.6% 68.4%,1.6% 65.0%,1.6% 61.2%,1.6% 57.3%,1.0% 53.6%,0.8% 49.8%,0.6% 46.1%,0.5% 42.4%,0.0% 38.7%,0.0% 34.9%,0.5% 31.3%,1.0% 27.6%,1.1% 23.9%,1.0% 20.1%,3.7% 16.5%,7.0% 14.1%,10.1% 11.5%,13.4% 9.4%,16.6% 7.0%,19.9% 4.9%,23.2% 3.1%,26.7% 1.6%,30.3% 2.0%,33.9% 3.4%,37.6% 3.0%,41.2% 2.8%,44.8% 1.9%,48.4% 0.4%,52.0% 0.9%,55.7% 0.0%,60.6% 1.0%,65.4% 2.9%,70.3% 2.2%,75.2% 3.6%,79.9% 5.9%,84.5% 8.8%,89.4% 9.7%,94.1% 12.0%,95.1% 15.8%,96.0% 19.7%,96.6% 23.7%,97.2% 27.8%,97.9% 31.8%,98.7% 35.7%,99.5% 39.7%)}
+.bears img{clip-path:polygon(100.0% 49.1%,98.8% 52.7%,97.8% 56.3%,97.0% 60.2%,95.7% 63.7%,95.1% 67.6%,95.2% 71.6%,94.6% 75.5%,93.6% 79.2%,91.2% 81.3%,89.0% 83.9%,87.3% 87.1%,85.2% 89.8%,83.0% 92.3%,80.7% 94.4%,78.3% 96.6%,75.9% 98.4%,71.9% 99.1%,67.9% 99.1%,63.9% 99.7%,59.9% 100.0%,55.9% 100.0%,51.9% 98.7%,47.9% 97.8%,44.2% 95.5%,41.2% 94.6%,38.2% 93.9%,35.1% 94.2%,32.1% 93.6%,29.1% 94.8%,26.1% 95.2%,23.0% 95.4%,20.0% 95.2%,17.1% 93.9%,14.5% 92.0%,11.8% 90.2%,9.3% 87.8%,7.0% 85.0%,4.8% 82.1%,2.4% 79.6%,0.0% 77.0%,0.2% 73.3%,0.1% 69.6%,0.0% 66.0%,0.1% 62.3%,0.1% 58.6%,0.0% 54.9%,0.4% 51.3%,1.0% 47.7%,1.7% 43.4%,1.8% 39.0%,2.5% 34.7%,3.8% 30.8%,4.1% 26.5%,4.4% 22.2%,4.5% 17.8%,4.9% 13.5%,6.9% 12.4%,9.1% 11.8%,11.0% 10.7%,13.0% 9.5%,14.8% 7.7%,16.8% 6.5%,18.5% 4.6%,20.5% 3.2%,24.2% 3.4%,27.8% 3.7%,31.5% 3.2%,35.2% 3.0%,38.8% 2.3%,42.5% 2.3%,46.2% 2.5%,49.8% 1.6%,53.6% 1.3%,57.3% 2.5%,61.0% 2.8%,64.7% 3.5%,68.5% 2.8%,72.2% 2.6%,75.8% 0.7%,79.5% 0.0%,81.9% 2.3%,84.4% 4.4%,87.1% 6.0%,89.6% 8.0%,91.7% 10.9%,94.0% 13.4%,96.1% 16.3%,98.6% 18.4%,98.4% 22.3%,98.6% 26.1%,98.2% 30.0%,98.4% 33.8%,98.4% 37.7%,98.7% 41.6%,99.3% 45.4%)}
+.lens{clip-path:polygon(98.0% 44.4%,98.3% 48.8%,99.7% 53.0%,99.9% 57.3%,100.0% 61.6%,99.1% 65.8%,98.0% 70.1%,98.0% 74.4%,98.2% 78.7%,96.1% 80.5%,93.7% 82.0%,91.6% 83.7%,89.6% 85.5%,87.9% 87.4%,85.8% 89.2%,84.3% 91.2%,82.4% 93.1%,78.5% 93.8%,74.5% 94.2%,70.6% 94.8%,66.6% 95.3%,62.8% 96.3%,59.2% 97.7%,55.4% 98.5%,51.5% 99.4%,49.2% 99.5%,46.9% 99.4%,44.6% 99.8%,42.3% 99.9%,40.0% 99.9%,37.6% 100.0%,35.3% 99.8%,33.0% 99.4%,29.5% 98.5%,25.9% 97.6%,22.7% 96.2%,19.3% 95.0%,15.9% 93.9%,12.5% 92.8%,9.0% 91.7%,5.6% 90.7%,4.9% 87.7%,4.9% 84.6%,4.4% 81.6%,3.9% 78.6%,3.7% 75.6%,2.9% 72.6%,3.1% 69.5%,2.7% 66.5%,1.9% 62.2%,0.7% 58.1%,0.6% 53.8%,0.3% 49.5%,0.4% 45.2%,0.0% 40.9%,1.4% 36.7%,1.8% 32.4%,1.8% 30.1%,1.7% 27.7%,2.1% 25.3%,2.0% 22.9%,1.8% 20.6%,1.9% 18.2%,2.0% 15.8%,2.5% 13.4%,6.3% 12.1%,10.2% 11.1%,14.1% 9.9%,18.0% 8.8%,21.6% 7.2%,25.3% 5.7%,29.4% 5.0%,33.3% 3.6%,36.1% 3.3%,38.8% 2.7%,41.5% 2.3%,44.3% 2.0%,47.0% 1.3%,49.8% 0.9%,52.5% 0.3%,55.4% 0.1%,57.9% 0.2%,60.5% 0.0%,63.0% 0.1%,65.6% 0.3%,68.1% 0.5%,70.7% 0.6%,73.1% 1.2%,75.7% 1.4%,78.0% 3.6%,80.1% 6.0%,82.6% 8.1%,85.1% 10.2%,86.9% 12.7%,89.3% 15.0%,91.3% 17.4%,93.6% 19.6%,94.0% 22.8%,94.1% 25.9%,95.1% 28.9%,95.8% 32.0%,95.9% 35.2%,96.2% 38.3%,96.9% 41.4%)}
+.wide img{clip-path:polygon(0.0% 2.89%,2.6% 2.77%,3.9% 3.06%,4.5% 2.70%,5.7% 2.62%,6.8% 2.33%,7.5% 1.91%,8.1% 1.64%,9.1% 1.54%,10.0% 1.42%,11.5% 1.35%,11.9% 1.30%,12.7% 1.05%,13.7% 1.51%,14.2% 1.51%,14.7% 1.68%,15.0% 1.39%,16.0% 1.17%,18.4% 1.18%,20.7% 1.29%,21.7% 1.11%,24.0% 1.16%,26.6% 0.74%,29.0% 0.78%,30.9% 0.49%,32.2% 0.38%,34.1% 0.59%,36.8% 0.61%,39.7% 1.01%,41.5% 0.95%,43.6% 0.41%,44.5% 0.24%,45.8% 0.57%,46.7% 0.32%,48.6% 0.41%,52.2% 0.16%,54.5% 0.05%,55.3% 0.00%,56.5% 0.37%,58.3% 0.46%,59.2% 0.63%,61.5% 0.62%,65.2% 1.06%,67.3% 1.24%,71.5% 1.75%,75.7% 1.61%,78.8% 1.82%,79.8% 2.11%,82.0% 2.41%,82.6% 2.53%,83.6% 2.14%,84.3% 2.27%,85.5% 2.37%,86.6% 2.44%,87.4% 2.60%,88.5% 2.89%,88.9% 3.20%,89.9% 2.99%,91.3% 2.87%,92.3% 2.45%,94.3% 2.12%,95.3% 2.35%,96.8% 2.18%,98.8% 2.16%,100.0% 2.14%,100.0% 97.17%,98.3% 96.80%,97.0% 96.86%,94.5% 96.88%,91.2% 97.01%,90.4% 97.27%,88.6% 97.66%,86.6% 97.70%,85.1% 98.01%,82.9% 98.14%,81.5% 98.62%,78.0% 98.90%,74.6% 98.72%,72.3% 98.89%,70.0% 99.29%,64.9% 99.59%,61.2% 99.94%,60.8% 100.00%,60.2% 99.54%,59.4% 99.37%,58.5% 99.62%,57.7% 99.81%,56.9% 99.83%,55.0% 99.79%,53.9% 99.38%,52.8% 99.35%,52.1% 99.72%,50.2% 99.33%,48.5% 99.24%,45.4% 99.34%,43.1% 99.79%,41.9% 99.81%,39.7% 99.50%,39.0% 99.40%,38.0% 98.85%,36.7% 98.70%,35.6% 98.93%,35.1% 98.86%,34.1% 98.80%,33.0% 98.73%,32.4% 98.79%,31.2% 98.86%,28.5% 98.50%,27.4% 98.08%,26.7% 97.64%,25.3% 97.67%,23.2% 97.51%,19.5% 97.65%,15.6% 97.66%,15.2% 97.94%,14.5% 97.78%,13.1% 97.35%,12.4% 97.27%,12.1% 97.61%,11.6% 97.98%,10.9% 98.02%,10.5% 97.91%,9.9% 97.87%,8.8% 97.94%,7.2% 98.35%,5.2% 98.74%,4.1% 99.10%,3.6% 98.96%,1.7% 98.70%,0.0% 98.46%)}
+.open{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:start;margin-top:-20px}
+.open .say{grid-column:1/8;font-size:clamp(28px,3.3vw,42px);line-height:1.24;font-weight:300;padding-top:30px}
+.open .slab{grid-column:8/13;margin-top:40px;rotate:2deg}
+.open .ridges{grid-column:2/6;margin-top:10px;rotate:-3deg}
+.open .who{grid-column:7/12;margin-top:64px;max-width:25em}
+.open .block{grid-column:3/7;margin-top:14px;rotate:1.5deg}
+.floe figcaption,.work figcaption{padding-left:6%}
 .who p+p{margin-top:14px}
-@media(max-width:820px){.open .say{grid-column:1/-1;order:-1}.open .slab{grid-column:1/-1;justify-self:end;max-width:min(418px,82%);margin-top:28px}.open .who{grid-column:1/-1;order:2;padding:0;margin-top:34px}.open .ridges{grid-column:1/7;margin-top:30px}.open .block{grid-column:7/13;margin-top:64px}.open{gap:0 16px}}
+@media(max-width:820px){.open{margin-top:0}.open .say{grid-column:1/-1}.open .slab{grid-column:3/13;margin-top:34px}.open .ridges{grid-column:1/9;margin-top:14px}.open .block{grid-column:5/13;margin-top:18px}.open .who{grid-column:1/-1;margin-top:40px}}
 </style>
 <section class="w open">
-<p class="say">From a plane, sea ice looks flat and white. Up close it is broken, layered and covered in snow, and that snow decides what our satellites see. I work on both ends of that problem.</p>
-<figure class="slab"><img src="img/slab.jpg" width="804" height="530" alt="Thick slab of sea ice tipped on its side, showing horizontal layers"><figcaption>A floe on its side, layers and all</figcaption></figure>
-<figure class="ridges"><img src="img/ridges.jpg" width="744" height="490" alt="Rough, ridged sea ice up to the horizon"><figcaption>Not so flat after all</figcaption></figure>
+<p class="say">From a plane, sea ice looks flat and white. Up close it is broken, layered and covered in snow, and that snow decides what our satellites see. I work on both ends of that problem, and at both ends of the Earth.</p>
+<figure class="slab floe"><span><img src="img/slab.jpg" width="804" height="530" alt="Thick slab of sea ice tipped on its side, showing horizontal layers"></span><figcaption>A floe on its side, layers and all</figcaption></figure>
+<figure class="ridges floe"><span><img src="img/ridges.jpg" width="744" height="490" alt="Rough, ridged sea ice up to the horizon"></span><figcaption>Not so flat after all</figcaption></figure>
 <div class="who">
 <p>I am an assistant professor at <a href="https://www.uu.nl/staff/LZhou">IMAU, Utrecht University</a>. Before that I was a postdoc in Gothenburg and did my PhD at Tsinghua University in Beijing.</p>
 <p>I teach remote sensing, earth system modelling and climate change, and work with two PhD candidates and a postdoc.</p>
 <p><a href="https://scholar.google.com/citations?user=1rfb45YAAAAJ&amp;hl=en">Google Scholar</a>, <a href="https://github.com/Lu-Zhou-UU">GitHub</a>, <a href="https://orcid.org/0000-0001-8520-937X">ORCID</a></p>
 </div>
-<figure class="block"><img src="img/block.jpg" width="796" height="526" alt="Blue block of sea ice pushed up between snow-covered blocks"><figcaption>Blue inside, white on top</figcaption></figure>
+<figure class="block floe"><span><img src="img/block.jpg" width="796" height="526" alt="Blue block of sea ice pushed up between snow-covered blocks"></span><figcaption>Blue inside, white on top</figcaption></figure>
+</section>
+
+
+
+
+
+<style>
+.poles{margin-top:110px}
+.poles .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;margin-top:28px}
+.pole canvas{display:block;width:100%;aspect-ratio:1;touch-action:pan-y}
+.pole h3{font-size:clamp(38px,4.6vw,60px);font-weight:300;line-height:1;margin-top:22px}
+.pole:first-child h3{color:var(--arctic)}.pole:last-child h3{color:var(--antarctic)}
+.pole li{margin-top:22px}.pole h4{margin:0;font-size:24px;line-height:1.2;font-weight:700}.pole .by{margin-top:3px}
+.poles .note{margin-top:34px;font-size:17px;color:var(--soft)}
+@media(max-width:820px){.poles{margin-top:70px}.poles .two{grid-template-columns:minmax(0,1fr);gap:48px}}
+</style>
+<section class="w poles" id="work">
+<h2>What I work on, from top to bottom</h2>
+<div class="two">
+<div class="pole"><canvas data-p="n" role="img" aria-label="Map of the Arctic with floes in rose and plum. The Last Ice Area north of Greenland is marked."></canvas>
+<h3>Arctic</h3><ul>
+<li><h4>The Last Ice Area</h4><p>What does thinning of the oldest Arctic sea ice mean for the glaciers of north Greenland?</p><p class="by">With AWI, NWO, 2026–2030, €400k</p></li>
+<li><h4>Climate extremes</h4><p>How do sea ice loss and a changing Atlantic Ocean shape extreme weather?</p><p class="by">SUNRISE, Horizon Europe, 2026–2030, €6M for the whole consortium</p></li>
+</ul></div>
+<div class="pole"><canvas data-p="s" role="img" aria-label="Map of Antarctica with floes in shades of blue. The Weddell Sea, Maud Rise and the Ross Sea are marked."></canvas>
+<h3>Antarctic</h3><ul>
+<li><h4>Snow on sea ice</h4><p>How much snow lies on Antarctic sea ice, and how does it fool our satellites?</p><p class="by">Veni grant, NWO, 2026–2029, €320k</p></li>
+<li><h4>Polynyas</h4><p>Why does the winter ice open up, and how much new ice and salt come out of it?</p><p class="by">Maud Rise, Weddell Sea and Ross Sea</p></li>
+<li><h4>Antarctica and the Southern Ocean</h4><p>How do the ocean, the sea ice and the ice sheet change each other, and what does that mean for sea level?</p><p class="by">NWO Open Competition ENW-XL, co-PI, in a team led by Roderik van de Wal</p></li>
+</ul></div>
+</div>
+<p class="note">The coastlines are real, the ice is drawn and shows no measurements. Move over it to open a polynya.</p>
 </section>
 
 <style>
 .play{margin-top:88px}
 .play .intro p{max-width:34em;margin-top:8px}
-.tank{position:relative;margin-top:26px;height:600px;background:#16323f;overflow:hidden}
+.tank{position:relative;margin-top:6px;height:600px;background:#16323f;overflow:hidden}
 .tank canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pull{color:var(--on);position:absolute;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--btn);border:3px solid var(--on);cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 2px 10px #0007}
 .pull svg{display:block;width:100%;height:100%;pointer-events:none}
@@ -99,40 +140,14 @@ figcaption,.by{font-size:17px;line-height:1.4;color:var(--soft)}figcaption{paddi
 
 <style>
 .work{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px 64px;margin-top:96px;align-items:start}
-.lens{position:relative;overflow:hidden;touch-action:pan-y;cursor:crosshair}
+.lens{position:relative;touch-action:pan-y;cursor:crosshair}
 .lens i{position:absolute;width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 1px #0006,0 6px 24px #0008;background-repeat:no-repeat;pointer-events:none;visibility:hidden}
 .lens.on i{visibility:visible}
-.work li{margin-top:26px}.work li p:first-of-type{margin-top:2px}.work .by{margin-top:3px}
+.work h3{font-size:clamp(27px,2.6vw,34px);font-weight:300;line-height:1.15}.work .by{margin-top:3px}
 @media(max-width:820px){.work{grid-template-columns:minmax(0,1fr);margin-top:64px}}
 </style>
-<section class="w work" id="work">
+<section class="w work">
 <figure><div class="lens" id="lens"><img src="img/crystals.jpg" width="1200" height="1600" alt="Snow crystals lying on a fine white grid against bright blue" loading="lazy"><i></i></div><figcaption>Snow crystals on a grid. Move or tap to look through the lens.</figcaption></figure>
-<div>
-<h2>What I work on</h2>
-<ul>
-<li><h3>Snow on sea ice</h3><p>How much snow lies on Antarctic sea ice, and how does it fool our satellites?</p><p class="by">Veni grant, NWO, 2026–2029, €320k</p></li>
-<li><h3>Antarctica and the Southern Ocean</h3><p>How do the ocean, the sea ice and the ice sheet change each other, and what does that mean for sea level?</p><p class="by">NWO Open Competition ENW-XL, co-PI, in a team led by Roderik van de Wal</p></li>
-<li><h3>Polynyas</h3><p>Why does the winter ice open up, and how much new ice and salt come out of it?</p><p class="by">Maud Rise, Weddell Sea and Ross Sea</p></li>
-<li><h3>The Last Ice Area</h3><p>What does thinning of the oldest Arctic sea ice mean for the glaciers of north Greenland?</p><p class="by">With AWI, NWO, 2026–2030, €400k</p></li>
-<li><h3>Climate extremes</h3><p>How do sea ice loss and a changing Atlantic Ocean shape extreme weather?</p><p class="by">SUNRISE, Horizon Europe, 2026–2030, €6M for the whole consortium</p></li>
-</ul>
-</div>
-</section>
-
-<style>
-.wide{margin-top:96px}
-.wide img{aspect-ratio:2/1;object-fit:cover;object-position:60% 36%}
-@media(max-width:820px){.wide{margin-top:64px}.wide img{aspect-ratio:1}}
-</style>
-<figure class="wide"><img src="img/glacier.jpg" width="2400" height="1800" alt="Lu Zhou, a small dark figure with raised arms, standing on the rough surface of the Greenland ice sheet" loading="lazy"><figcaption class="w">Me on the Greenland ice sheet, for scale</figcaption></figure>
-
-<style>
-.lists{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:44px 64px;margin-top:64px}
-.lists li{margin-top:16px;line-height:1.4}.lists ul+p{margin-top:22px}.lists ul+h2{margin-top:44px}
-.lists span{display:block;font-size:17px;color:var(--soft)}
-@media(max-width:820px){.lists{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="w lists">
 <div id="papers"><h2>A few papers</h2>
 <ul>
 <li><a href="https://doi.org/10.1029/2026GL125877">Resolving retained thin sea ice at kilometer scales in Ross Sea coastal polynyas</a><span>Geophysical Research Letters, 2027</span></li>
@@ -143,14 +158,31 @@ figcaption,.by{font-size:17px;line-height:1.4;color:var(--soft)}figcaption{paddi
 <li><a href="https://doi.org/10.5194/tc-15-345-2021">Inter-comparison of snow depth over Arctic sea ice</a><span>The Cryosphere, 2021</span></li>
 </ul>
 <p>The rest is on <a href="https://scholar.google.com/citations?user=1rfb45YAAAAJ&amp;hl=en">Google Scholar</a>.</p></div>
-<div id="news"><h2>News</h2>
+</section>
+
+<style>
+.wide{margin-top:96px}
+.wide img{aspect-ratio:1.9;object-fit:cover;object-position:60% 36%}
+@media(max-width:820px){.wide{margin-top:64px}.wide img{aspect-ratio:1}}
+</style>
+<figure class="wide"><img src="img/glacier.jpg" width="2400" height="1800" alt="Lu Zhou, a small dark figure with raised arms, standing on the rough surface of the Greenland ice sheet" loading="lazy"><figcaption class="w">Me on the Greenland ice sheet, for scale</figcaption></figure>
+
+<style>
+.lists{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:44px 64px;margin-top:64px}
+.lists li,#papers li{margin-top:16px;line-height:1.4}.lists ul+p,#papers ul+p{margin-top:22px}.lists ul+h2{margin-top:44px}
+.lists span,#papers span{display:block;font-size:17px;color:var(--soft)}
+@media(max-width:820px){.lists{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w lists" id="news">
+<div><h2>News</h2>
 <ul>
 <li>Our paper on thin ice in the Ross Sea polynyas is accepted in Geophysical Research Letters.<span>To appear in 2027</span></li>
 <li>Our review of <a href="https://egusphere.copernicus.org/preprints/2026/egusphere-2026-7933/">ocean heat at the two poles</a>, with 45 authors, is online as a preprint.<span data-until="2027-02-19T00:00:00+01:00">Open for comments until 18 February 2027</span><span>December 2026</span></li>
 <li>Our project on <a href="https://www.nwo.nl/en/news/eur-735-million-for-knowledge-development-in-cross-border-research-consortia">climate feedbacks between Antarctica and the Southern Ocean</a> is funded by NWO.<span>December 2026</span></li>
 <li>De Groene Amsterdammer asked me about <a href="https://www.groene.nl/artikel/ijsmeesters-van-het-hoge-noorden">plans to thicken Arctic ice</a> (in Dutch).<span>April 2026</span></li>
 </ul>
-<h2>Meet me in 2027</h2>
+</div>
+<div><h2>Meet me in 2027</h2>
 <ul>
 <li>EGU, Vienna. I convene <a href="https://meetingorganizer.copernicus.org/EGU27/session/59920">session CL2.9</a> on climate models and observations with Amy Doherty.<span data-until="2027-01-12T13:00:00+01:00">Abstracts are welcome until 12 January</span></li>
 <li>Les Houches, France. Workshop on ice melting and mixing, from the lab to the ocean.</li>
@@ -159,18 +191,19 @@ figcaption,.by{font-size:17px;line-height:1.4;color:var(--soft)}figcaption{paddi
 
 <style>
 .end{display:grid;grid-template-columns:minmax(0,541px) minmax(0,1fr);gap:28px 64px;align-items:end;margin-top:96px;margin-bottom:56px}
-.end .mail{font-size:clamp(30px,4vw,46px);font-weight:700;line-height:1.2}
+.end .mail{font-size:clamp(28px,3vw,36px);font-weight:700;line-height:1.2}
 .end p{margin-top:8px}
 @media(max-width:820px){.end{grid-template-columns:minmax(0,541px);margin-top:64px}}
 </style>
 <section class="w end" id="contact">
-<figure><img src="img/bears.jpg" width="1082" height="720" alt="A polar bear with two cubs on snow-covered sea ice, looking at the camera" loading="lazy"></figure>
+<figure class="bears floe"><span><img src="img/bears.jpg" width="1082" height="720" alt="A polar bear with two cubs on snow-covered sea ice, looking at the camera" loading="lazy"></span></figure>
 <div><a class="mail" href="mailto:l.zhou@uu.nl">l.zhou@uu.nl</a>
 <p>Institute for Marine and Atmospheric research Utrecht (IMAU)<br>Utrecht University, the Netherlands</p></div>
 </section>
 </main>
 
 
+<script src="poles.js"></script>
 <script>
 {
 document.querySelectorAll('[data-until]').forEach(e=>{if(Date.now()>Date.parse(e.dataset.until))e.remove()});
@@ -217,7 +250,7 @@ function draw(){
   // sky and far pack ice, from the plane photo
   g.fillStyle='#8493a1';g.fillRect(0,0,W,wl);
   if(back.naturalWidth){const k=back.naturalWidth,q=back.naturalHeight,sh=q*.36,sw=Math.min(k,sh*W/wl),h2=sw*wl/W;g.drawImage(back,(k-sw)*.8,q*.66-h2,sw,h2,0,0,W,wl)}
-  g.fillStyle=lin(0,wl,[0,'rgba(16,36,62,.52)'],[.55,'rgba(16,36,62,.3)'],[1,'rgba(16,36,62,0)']);g.fillRect(0,0,W,wl);
+  g.fillStyle=lin(0,wl,[0,'rgba(213,216,218,1)'],[.3,'rgba(213,216,218,.72)'],[1,'rgba(213,216,218,0)']);g.fillRect(0,0,W,wl);
   // sea
   g.fillStyle=lin(wl,H,[0,'#4a8390'],[.12,'#2d6071'],[.6,'#173d4e'],[1,'#0c2633']);g.fillRect(0,wl,W,H-wl);
   g.fillStyle='rgba(255,255,255,.55)';g.fillRect(0,wl-1,W,1.5);
@@ -242,7 +275,7 @@ function draw(){
   g.strokeStyle='#0a9b4c';g.lineWidth=2.5;g.beginPath();g.moveTo(lx,y0);g.lineTo(lx,ly);g.stroke();g.fillStyle='#0a9b4c';g.beginPath();g.arc(lx,ly,6,0,7);g.fill();
   // words
   const T=(s,x,y,f)=>{g.font=f+' "Alegreya Sans","Gill Sans",sans-serif';g.fillText(s,x,y)};
-  g.fillStyle='#fff';g.textAlign='center';const r=Math.round(board()*100),l=Math.round((board()+hs)*100);
+  g.fillStyle='#0c0c0c';g.textAlign='center';const r=Math.round(board()*100),l=Math.round((board()+hs)*100);
   T('Radar',rx,34,'700 19px');T(Math.abs(r)+' cm',rx,76,'700 40px');T(r<0?'ice under water':'ice above water',rx,102,'500 18px');
   T('Laser',lx,34,'700 19px');T(l+' cm',lx,76,'700 40px');T('snow above water',lx,102,'500 18px');
   g.fillStyle='#fff';for(const f of flakes){g.globalAlpha=f.a;g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()}g.globalAlpha=1;
@@ -275,6 +308,101 @@ grab($('pullSnow'),h=>set((h-hi*(RW-RI)/RW)/(1-RS/RW),hi));
 grab($('pullIce'),h=>set(hs,(-h-hs*RS/RW)/(RI/RW)));
 shown=board();size();words();draw();
 const watch=new ResizeObserver(()=>{size();draw()});watch.observe(tank);document.fonts?.load('700 40px "Alegreya Sans"').then(draw).catch(()=>{});
+}
+{
+// Arctic: dusk rose. Antarctic: deep ice blue.
+const AR=['#fdf0ea','#f6d3c5','#eab09f','#d58583','#ab5d71','#774765'],AN=['#eef7f6','#c6e2e3','#8fc3cb','#4f98ad','#2b7090','#1c4a6c'];
+// The opening photo breaks up into floes towards the bottom, like the edge of the pack ice.
+// Move over the ice and a polynya opens; it closes again when you leave.
+const hero=document.querySelector('.hero'),cv=document.getElementById('pack'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const im=new Image();let W,H,P,yh,yc,floes=[],whole,mx=-1e4,my=-1e4,on=0,raf=0,seen=true,built=0,dpr=1,sx,sy,sw,sh;
+const hash=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};
+const clip=(poly,a,b)=>{ // keep the side of the line halfway between a and b that is nearer to a
+  const nx=b.x-a.x,ny=b.y-a.y,c=(b.x*b.x+b.y*b.y-a.x*a.x-a.y*a.y)/2,out=[];
+  for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length],dp=p[0]*nx+p[1]*ny-c,dq=q[0]*nx+q[1]*ny-c;
+    if(dp<=0)out.push(p);if(dp*dq<0){const t=dp/(dp-dq);out.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}}return out};
+const rough=(p,q,n)=>{ // the same crack for both neighbours
+  const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);if(!n||l<7)return[p];
+  const x=(p[0]+q[0])/2,y=(p[1]+q[1])/2,k=(hash(Math.round(x*2),Math.round(y*2))-.5)*.26*l,s=dx>0||(dx===0&&dy>0)?1:-1,m=[x-dy/l*k*s,y+dx/l*k*s];
+  return[...rough(p,m,n-1),...rough(m,q,n-1)]};
+function build(){
+  if(!im.naturalWidth)return;
+  W=hero.clientWidth;const phone=W<761;P=Math.round(Math.max(540,Math.min(W*.6,860)));H=Math.round(P*(phone?1.3:1.34));
+  cv.style.height=H+'px';dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;
+  const iw=im.naturalWidth,ih=im.naturalHeight,b=ih*.895;sh=Math.min(ih*.86,iw*P/W);sw=sh*W/P;sx=(iw-sw)*(phone?.7:.5);sy=b-sh;
+  yh=(ih*.5-sy)/sh*P;yc=yh+(P-yh)*.36;
+  const pts=[];let r=1;for(let y=yh+6;y<P+90;){const s=(phone?.72:1)*(20+92*Math.pow((y-yh)/(P-yh),1.15));for(let x=-s*hash(r,3);x<W+s;x+=s)pts.push({x:x+(hash(r,x)-.5)*s*.75,y:y+(hash(x,r+9)-.5)*s*.5,s});y+=s*.62;r++}
+  floes=[];whole=new Path2D();whole.rect(-2,-2,W+4,yh+30);
+  for(const a of pts){let c=[[a.x-3*a.s,Math.max(yh+4,a.y-3*a.s)],[a.x+3*a.s,Math.max(yh+4,a.y-3*a.s)],[a.x+3*a.s,Math.min(P,a.y+3*a.s)],[a.x-3*a.s,Math.min(P,a.y+3*a.s)]];
+    for(const q of pts)if(q!==a&&Math.abs(q.x-a.x)<4*a.s&&Math.abs(q.y-a.y)<4*a.s&&c.length)c=clip(c,a,q);
+    if(c.length<3)continue;
+    const e=[];c.forEach((p,i)=>e.push(...rough(p,c[(i+1)%c.length],3)));
+    let cx=0,cy=0;for(const p of c){cx+=p[0]/c.length;cy+=p[1]/c.length}
+    const u=Math.max(0,(cy-yc)/(P-yc)),h=hash(a.x,a.y),k=hash(a.y,a.x);if(u>.3&&h<u*u*.34)continue;{const ys=c.map(p=>p[1]);if(u>.4&&Math.max(...ys)-Math.min(...ys)<a.s*.62)continue}
+    const path=new Path2D();e.forEach((p,i)=>i?path.lineTo(p[0],p[1]):path.moveTo(p[0],p[1]));path.closePath();
+    const x0=Math.min(...e.map(p=>p[0]))-2,y0=Math.min(...e.map(p=>p[1]))-2,w=Math.max(...e.map(p=>p[0]))-x0+2,t=Math.max(...e.map(p=>p[1]))-y0+2;
+    const v=u*u,f={path,cx,cy,x0,y0,w,t,u,s:a.s,dx:(cx-W/2)*.1*v+(h-.5)*70*v,dy:v*(H-P)*.86*(.75+k*.45),r:(k-.5)*.7*u,z:1-.3*v*h,ph:h*6.28,q:hash(a.x+7,a.y+3),pal:cx/W+(hash(a.y+5,a.x+2)-.5)*.42<.5?AR:AN,ox:0,oy:0,vx:0,vy:0};
+    if(u===0)whole.addPath(path);floes.push(f)}
+  built=1;draw(0)}
+function sprite(f,plain){ // each floe is cut out once, with its edge above the water
+  const c=document.createElement('canvas');c.width=Math.ceil(f.w*dpr);c.height=Math.ceil((f.t+6)*dpr);const q=c.getContext('2d');q.scale(dpr,dpr);q.translate(-f.x0,-f.y0);
+  const e=f.u?Math.min(5,1.5+f.s*.03):1.4;q.save();q.translate(0,e);q.fillStyle='#5b7f8c';q.fill(f.path);q.restore();
+  q.save();q.clip(f.path);q.drawImage(im,sx,sy,sw,sh,0,0,W,P);if(!plain){q.globalAlpha=f.u?Math.min(1,.1+f.u*1.9):.9;q.fillStyle='rgba(255,255,255,.6)';q.fillRect(f.x0,f.y0,f.w,f.t);q.globalCompositeOperation='multiply';
+    const n=Math.floor((f.u?.12+f.q*.88:f.q)*5.99),v=q.createLinearGradient(f.x0,f.y0,f.x0+f.w*.7,f.y0+f.t);v.addColorStop(0,f.pal[Math.max(0,n-1)]);v.addColorStop(.6,f.pal[n]);q.fillStyle=v;q.fillRect(f.x0,f.y0,f.w,f.t);q.globalCompositeOperation='source-over';q.globalAlpha=1}q.restore();
+  q.lineWidth=f.u?1.3:.8;q.strokeStyle=f.u?'rgba(255,255,255,.5)':'rgba(255,255,255,.22)';q.stroke(f.path);return c}
+function draw(t){
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  // the water under the ice, fading into the page
+  const w=g.createLinearGradient(0,yh,0,P+(H-P)*.55);w.addColorStop(0,'rgba(38,66,82,1)');w.addColorStop(.42,'rgba(50,82,98,1)');w.addColorStop(.72,'rgba(106,134,146,.5)');w.addColorStop(1,'rgba(150,170,178,0)');g.fillStyle=w;g.fillRect(0,yh+4,W,H-yh);
+  g.save();g.clip(whole);g.drawImage(im,sx,sy,sw,sh,0,0,W,P);g.restore();
+  const moved=[];for(const f of floes){const m=Math.hypot(f.ox,f.oy);if(f.u===0&&m<.35)continue;moved.push(f);if(f.u===0){g.fillStyle=w;g.strokeStyle=w;g.lineWidth=1.6;g.fill(f.path);g.stroke(f.path)}}
+  for(const f of moved){if(!f.c){f.c=sprite(f,!f.u);if(!f.u)f.d=sprite(f)}const b=calm?0:Math.sin(t/1700+f.ph)*3*f.u,x=f.cx+f.dx+f.ox+b*.6,y=f.cy+f.dy+f.oy+b;
+    g.setTransform(dpr,0,0,dpr,0,0);g.translate(x,y);g.rotate(f.r+b*.004+f.ox*.0016);g.scale(f.z,f.z);g.drawImage(f.c,f.x0-f.cx,f.y0-f.cy,f.c.width/dpr,f.c.height/dpr);
+    if(f.d){g.globalAlpha=Math.min(1,Math.hypot(f.ox,f.oy)/16);g.drawImage(f.d,f.x0-f.cx,f.y0-f.cy,f.c.width/dpr,f.c.height/dpr);g.globalAlpha=1}}
+  g.setTransform(1,0,0,1,0,0)}
+function tick(t){raf=0;const R=W<761?80:135;let busy=0;
+  for(const f of floes){const x=f.cx+f.dx,y=f.cy+f.dy,dx=x-mx,dy=(y-my)*1.5,d=Math.hypot(dx,dy)||1;let tx=0,ty=0;
+    if(on&&d<R*1.7){const k=Math.pow(1-d/(R*1.7),1.4)*R*.95;tx=dx/d*k;ty=dy/d*k*.6}
+    f.vx=(f.vx+(tx-f.ox)*.05)*.8;f.vy=(f.vy+(ty-f.oy)*.05)*.8;f.ox+=f.vx;f.oy+=f.vy;if(Math.abs(f.vx)+Math.abs(f.vy)>.02)busy=1}
+  draw(t);if(seen&&(!calm||busy))raf=requestAnimationFrame(tick)}
+const go=()=>{if(!raf&&built)raf=requestAnimationFrame(tick)};
+hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;on=1;go()});
+hero.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;on=1;go()});
+for(const n of['pointerleave','pointercancel'])hero.addEventListener(n,()=>{on=0;go()});
+const eye=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)go()});eye.observe(hero);
+let lw=0;const wide=new ResizeObserver(()=>{if(hero.clientWidth!==lw){lw=hero.clientWidth;build();go()}});wide.observe(hero);
+im.onload=()=>{build();go();if(!calm)setTimeout(()=>{if(mx>-1e4||!built)return;mx=W*.62;my=yh+(yc-yh)*.75;on=1;go();const a=mx;setTimeout(()=>{if(mx===a){on=0;go()}},1700)},1100)};im.src='img/plane.jpg';
+// the two poles: real coastlines, with ice drawn as floes that make room for the pointer
+if(typeof COAST!=='undefined')document.querySelectorAll('.pole canvas').forEach(box=>{const c=box.getContext('2d'),N=box.dataset.p==='n',D=COAST[N?'n':'s'],land=new Path2D(D.land),ice=new Path2D(D.ice),pal=N?AR:AN,rad=Math.PI/180;
+  const lim=N?60:56,R=2*Math.tan((90-lim)*rad/2);let k=1,w=0,r2=1,fl=[],px=1e4,py=1e4,run=0,near=0;
+  const at=(lon,lat)=>{const r=2*Math.tan((90-lat)*rad/2)/R*500,a=(lon+(N?45:0))*rad;return N?[r*Math.sin(a),r*Math.cos(a)]:[r*Math.sin(a),-r*Math.cos(a)]};
+  const back=(x,y)=>{const r=Math.hypot(x,y),lat=90-2*Math.atan(r*R/1000)/rad;let lon=N?Math.atan2(x,y)/rad-45:Math.atan2(x,-y)/rad;if(lon<-180)lon+=360;return[lon,lat]};
+  const icy=(o,l)=>{if(N){if(l>81)return 1;if(o>-8&&o<58)return l>79?.75:0;if(o>-32&&o<=-8)return l>69&&o<-13?.85:l>78?.8:0;if(o>-82&&o<=-32)return l>66?1:l>61?.5:0;return l>70?1:l>63?.65:0}
+    const e=o>-56&&o<22?59:o>-105&&o<=-56?66:62.5;return l>e+2?1:l>e?.6:l>e-1.6?.2:0};
+  const holes=N?[]:[[...at(3,64.7),27],[...at(178,77.2),17]];
+  const S=43,ps=[];let n=0;for(let y=-520;y<520;y+=S*.86)for(let x=-520;x<520;x+=S){n++;ps.push({x:x+(hash(n,N?4:14)-.5)*S*1.05+(Math.round(y/S)%2)*S*.5,y:y+(hash(n,N?5:15)-.5)*S*.8})}
+  ps.forEach((a,i)=>{const[o,l]=back(a.x,a.y);if(hash(i,N?6:16)>=icy(o,l)||holes.some(h=>Math.hypot(a.x-h[0],a.y-h[1])<h[2]))return;
+    let p=[[a.x-90,a.y-90],[a.x+90,a.y-90],[a.x+90,a.y+90],[a.x-90,a.y+90]];for(const b of ps)if(b!==a&&Math.abs(b.x-a.x)<130&&Math.abs(b.y-a.y)<130&&p.length)p=clip(p,a,b);if(p.length<3)return;
+    const e=[],g2=new Path2D();p.forEach((q,j)=>e.push(...rough(q,p[(j+1)%p.length],2)));const z=.93-.12*Math.max(0,1-icy(o,l));e.forEach((q,j)=>g2[j?'lineTo':'moveTo']((q[0]-a.x)*z,(q[1]-a.y)*z));g2.closePath();
+    const h=hash(i,N?7:17);fl.push({x:a.x,y:a.y,g2,h:pal[Math.min(5,Math.floor(Math.pow(h,1.25)*6))],ox:0,oy:0,vx:0,vy:0})});
+  const paint=()=>{c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,box.width,box.height);c.setTransform(k*r2,0,0,k*r2,w/2*r2,w/2*r2);
+    c.fillStyle=N?'#4c3a56':'#14344f';c.fillRect(-510,-510,1020,1020);
+    for(const f of fl){c.save();c.translate(f.x+f.ox,f.y+f.oy);c.rotate(f.ox*.004);c.fillStyle=f.h;c.fill(f.g2);c.lineWidth=1.3;c.strokeStyle='rgba(255,255,255,.4)';c.stroke(f.g2);c.restore()}
+    if(N){c.fillStyle='#b3b7ba';c.fill(land);c.fillStyle='#fbfaf8'}else{c.fillStyle='#e3ebee';c.fill(land);c.fillStyle='#fbfbfa'}c.fill(ice);
+    c.globalCompositeOperation='destination-in';c.beginPath();c.arc(0,0,494,0,7);c.fill();c.globalCompositeOperation='source-over';
+    const fs=(w<420?15:18)/k;c.font='700 '+fs+'px "Alegreya Sans","Gill Sans",sans-serif';c.lineJoin='round';
+    for(const[t,lon,lat,dx,dy,al]of N?[['Last Ice Area',-62,84.2,-14,-16,'right'],['Greenland',-41,73.5,0,0,'center',1]]:[['Weddell Sea',-42,71,-14,-10,'right'],['Maud Rise',3,64.7,14,-24,'left'],['Ross Sea',-175,74.6,16,22,'left'],['Antarctica',80,82,0,0,'center',1]]){const[x,y]=at(lon,lat),land=dx===0;
+      c.textAlign=al;if(!land){c.beginPath();c.arc(x,y,5/k*1.1,0,7);c.fillStyle='#0c0c0c';c.fill();c.lineWidth=2/k;c.strokeStyle='#fff';c.stroke()}
+      const X=x+dx,Y=y+dy+(land?fs*.3:0);if(!land){c.lineWidth=5/k;c.strokeStyle='rgba(255,255,255,.88)';c.strokeText(t,X,Y)}c.fillStyle='#0c0c0c';c.fillText(t,X,Y)}};
+  const move=()=>{run=0;let b=0;for(const f of fl){const dx=f.x-px,dy=f.y-py,d=Math.hypot(dx,dy)||1,q=near&&d<130?Math.pow(1-d/130,1.3)*74:0;f.vx=(f.vx+(dx/d*q-f.ox)*.06)*.78;f.vy=(f.vy+(dy/d*q-f.oy)*.06)*.78;f.ox+=f.vx;f.oy+=f.vy;if(Math.abs(f.vx)+Math.abs(f.vy)>.03)b=1}paint();if(b)run=requestAnimationFrame(move)};
+  const wake=()=>{if(!run)run=requestAnimationFrame(move)},aim=e=>{const q=box.getBoundingClientRect();px=(e.clientX-q.left-w/2)/k;py=(e.clientY-q.top-w/2)/k;near=1;wake()};
+  box.addEventListener('pointermove',aim);box.addEventListener('pointerdown',aim);for(const v of['pointerleave','pointercancel'])box.addEventListener(v,()=>{near=0;wake()});
+  const fit=new ResizeObserver(()=>{if(box.clientWidth===w)return;w=box.clientWidth;r2=Math.min(2,devicePixelRatio||1);box.width=box.height=w*r2;k=w/1000;paint()});fit.observe(box);document.fonts?.load('700 18px "Alegreya Sans"').then(()=>{if(w)paint()}).catch(()=>{})});
+// the cut-out photos can be pushed around
+document.querySelectorAll('.floe').forEach(f=>{let x=0,y=0,a,b;
+  f.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;a=e.clientX-x;b=e.clientY-y;f.setPointerCapture(e.pointerId);f.classList.add('held');e.preventDefault()});
+  f.addEventListener('pointermove',e=>{if(!f.classList.contains('held'))return;x=e.clientX-a;y=e.clientY-b;f.style.translate=x+'px '+y+'px'});
+  for(const n of['pointerup','pointercancel'])f.addEventListener(n,()=>f.classList.remove('held'))});
 }
 </script>
 </body>
